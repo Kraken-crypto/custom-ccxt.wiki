@@ -80,6 +80,14 @@ Welcome to the ccxt wiki!
 - [Troubleshooting](https://github.com/ccxt/ccxt/wiki/Manual#troubleshooting)
 - [How To Submit An Issue](https://github.com/ccxt/ccxt/blob/master/CONTRIBUTING.md#how-to-submit-an-issue)
 
+## Social
+
+- [Follow us on Twitter](https://twitter.com/ccxt_official)
+- [Read our blog on Medium](https://medium.com/@ccxt)
+- <sub>[![Discord](https://img.shields.io/discord/690203284119617602?logo=discord&logoColor=white)](https://discord.gg/dhzSKYU)</sub>
+- CCXT Channel on Telegram: https://t.me/ccxt_official (important announcements)
+– CCXT Chat on Telegram: https://t.me/ccxt_chat (chat and support)
+
 ## Examples
 
 - [Usage Examples](https://github.com/ccxt/ccxt/tree/master/examples) (work in progress)
