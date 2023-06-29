@@ -879,7 +879,7 @@ Examples:
 
 *The `precision` and `limits` params are currently under heavy development, some of these fields may be missing here and there until the unification process is complete. This does not influence most of the orders but can be significant in extreme cases of very large or very small orders.*
 
-#### Notes On Precision And Limits
+### Notes On Precision And Limits
 
 The user is required to stay within all limits and precision! The values of the order should satisfy the following conditions:
 
@@ -894,7 +894,7 @@ The user is required to stay within all limits and precision! The values of the 
 
 The above values can be missing with some exchanges that don't provide info on limits from their API or don't have it implemented yet.
 
-#### Methods For Formatting Decimals
+### Methods For Formatting Decimals
 
 Each exchange has its own rounding, counting and padding modes.
 
@@ -905,7 +905,7 @@ Supported rounding modes are:
 
 The decimal precision counting mode is available in the `exchange.precisionMode` property.
 
-##### Precision Mode
+#### Precision Mode
 
 Supported precision modes in `exchange['precisionMode']` are:
 
@@ -913,14 +913,14 @@ Supported precision modes in `exchange['precisionMode']` are:
 - `SIGNIFICANT_DIGITS` – counts non-zero digits only, some exchanges (`bitfinex` and maybe a few other) implement this mode of counting decimals. With this mode of precision, the numbers in `market_or_currency['precision']` designate the Nth place of the last significant (non-zero) decimal digit after the dot.
 - `TICK_SIZE` – some exchanges only allow a multiple of a specific value (`bitmex` and `ftx` use this mode, for example). In this mode, the numbers in `market_or_currency['precision']` designate the minimal precision fractions (floats) for rounding or truncating.
 
-##### Padding Mode
+#### Padding Mode
 
 Supported padding modes are:
 
 - `NO_PADDING` – default for most cases
 - `PAD_WITH_ZERO` – appends zero characters up to precision
 
-##### Formatting To Precision
+#### Formatting To Precision
 
 Most of the time the user does not have to take care of precision formatting, since CCXT will handle that for the user when the user places orders or sends withdrawal requests, if the user follows the rules as described on [Precision And Limits](#precision-and-limits). However, in some cases precision-formatting details may be important, so the following methods may be useful in the userland.
 
@@ -2140,7 +2140,7 @@ The structure of a ticker is as follows:
 }
 ```
 
-### Notes On Ticker Structure
+#### Notes On Ticker Structure
 
 - All fields in the ticker represent the past 24 hours prior to `timestamp`.
 - The `bidVolume` is the volume (amount) of current best bid in the orderbook.
@@ -5384,7 +5384,7 @@ This can include futures with a set expiry date, perpetual swaps with funding pa
 Information about the positions can be served from different endpoints depending on the exchange.
 In the case that there are multiple endpoints serving different types of derivatives CCXT will default to just loading the "linear" (as oppose to the "inverse") contracts or the "swap" (as opposed to the "future") contracts.
 
-## Positions
+### Positions
 
 *contract only*
 
@@ -5421,7 +5421,7 @@ Returns
 
 - An array of [position structures](#position-structure)
 
-### Position Structure
+#### Position Structure
 
 ```javascript
 {
@@ -5460,7 +5460,7 @@ It is recommended to use the `maintenanceMargin` and `initialMargin` instead of 
 
 An inverse contract will allow you to go long or short on BTC/USD by putting up BTC as collateral. Our API for inverse contracts is the same as for linear contracts. The amounts in an inverse contracts are quoted as if they were traded USD/BTC, however the price is still quoted terms of BTC/USD.  The formula for the profit and loss of a inverse contract is `(1/markPrice - 1/price) * contracts`. The profit and loss and collateral will now be quoted in BTC, and the number of contracts are quoted in USD.
 
-### Liquidation Price
+#### Liquidation Price
 
 It is the price at which the `initialMargin + unrealized = collateral = maintenanceMargin`. The price has gone in the opposite direction of your position to the point where the is only maintenanceMargin collateral left and if it goes any further the position will have negative collateral.
 
@@ -5477,7 +5477,7 @@ It is the price at which the `initialMargin + unrealized = collateral = maintena
 (1/price - 1/liquidationPrice) * contracts = maintenanceMargin
 ```
 
-## Funding History
+### Funding History
 
 *contract only*
 
@@ -5506,7 +5506,7 @@ Returns
 
 - An array of [funding history structures](#funding-history-structure)
 
-### Funding History Structure
+#### Funding History Structure
 
 ```javascript
 {
